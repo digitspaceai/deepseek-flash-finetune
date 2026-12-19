@@ -2,7 +2,8 @@
 
 A worked example: teach [DeepSeek Flash](https://digitspace.ai/models/deepseek-flash)
 one company's after-sales rules, and check whether it's really better than
-giving the untuned model the handbook in every prompt.
+giving the untuned model the handbook in every prompt. The write-up is on our
+blog: [Fine-tuning DeepSeek Flash on company data](https://digitspace.ai/blog/fine-tune-deepseek-flash-on-company-data).
 
 ![The plan: made-up company data, a locked test split by customer, three setups (the untuned baseline, Path A tuning DeepSeek Flash itself, Path B teaching a small model), and a four-pile comparison a person signs](assets/two-paths.svg)
 
