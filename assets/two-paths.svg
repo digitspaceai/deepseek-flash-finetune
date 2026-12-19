@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="t d">
+  <title id="t">Fine-tuning DeepSeek Flash on company data: the plan</title>
+  <desc id="d">Made-up company data (a handbook, 78 machines, 360 answered and 200 unanswered tickets in English, Malay and Indonesian) goes in. About 120 tickets are locked away as the test, split by customer. Three setups answer the same test: the baseline (untuned DeepSeek Flash with the 1,200-token handbook in every prompt, through the API); Path A (a LoRA add-on for DeepSeek Flash on one 8-GPU B200 or B300 server, untested, 100-token prompt); and Path B (DeepSeek Flash drafts 200 answers, a person approves them, and Qwen3-8B is tuned on one GPU, 100-token prompt). All three are compared in four piles; every newly broken ticket is read, and a person signs.</desc>
+  <defs>
+    <style>
+      .sans { font-family: "Segoe UI", Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+      .ink { fill: #eaf4ee; }
+      .soft { fill: #b4c8bd; }
+      .acc { fill: #2fd699; }
+      .card { fill: #0f1d17; stroke: rgba(234,244,238,0.14); stroke-width: 1; }
+      .chip { fill: rgba(0,195,128,0.12); stroke: rgba(0,195,128,0.38); stroke-width: 1; }
+      .chiptext { fill: #a8eccf; font-size: 12.5px; }
+      .flow { fill: none; stroke: #3f6a59; stroke-width: 2; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3f6a59"/>
+    </marker>
+    <radialGradient id="glow" cx="0.85" cy="0" r="0.9">
+      <stop offset="0" stop-color="#00c380" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#00c380" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="640" rx="20" fill="#0a1410"/>
+  <rect width="1200" height="640" rx="20" fill="url(#glow)"/>
+
+  <text x="48" y="66" class="sans ink" font-size="30" font-weight="600">Fine-tuning DeepSeek Flash on company data</text>
+  <text x="48" y="98" class="sans soft" font-size="16">Acme Pack Machines is made up. Every setup answers the same locked test, and the newly broken answers decide.</text>
+
+  <!-- 1. company data -->
+  <rect x="48" y="136" width="236" height="420" rx="14" class="card"/>
+  <text x="70" y="170" class="mono soft" font-size="12.5" letter-spacing="1.2">COMPANY DATA</text>
+  <text x="70" y="212" class="sans ink" font-size="20" font-weight="600">Handbook</text>
+  <text x="70" y="236" class="sans soft" font-size="14">fault codes, spare parts,</text>
+  <text x="70" y="255" class="sans soft" font-size="14">warranty, escalation</text>
+  <text x="70" y="304" class="sans"><tspan class="acc" font-size="28" font-weight="600">78</tspan><tspan class="ink" font-size="16" dx="8">machines</tspan></text>
+  <text x="70" y="350" class="sans"><tspan class="acc" font-size="28" font-weight="600">360</tspan><tspan class="ink" font-size="16" dx="8">answered tickets</tspan></text>
+  <text x="70" y="396" class="sans"><tspan class="acc" font-size="28" font-weight="600">200</tspan><tspan class="ink" font-size="16" dx="8">unanswered</tspan></text>
+  <text x="70" y="446" class="sans ink" font-size="16">3 languages</text>
+  <text x="70" y="468" class="sans soft" font-size="14">English, Malay, Indonesian</text>
+  <text x="70" y="530" class="mono soft" font-size="12">all invented</text>
+
+  <path d="M284 346 H316" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- 2. lock the test -->
+  <rect x="320" y="236" width="214" height="220" rx="14" class="card"/>
+  <text x="342" y="270" class="mono soft" font-size="12.5" letter-spacing="1.2">LOCK THE TEST</text>
+  <text x="342" y="310" class="sans ink" font-size="24" font-weight="600">~120 tickets</text>
+  <text x="342" y="334" class="sans soft" font-size="14">split by customer;</text>
+  <text x="342" y="353" class="sans soft" font-size="14">nobody trains on them</text>
+  <line x1="342" y1="374" x2="512" y2="374" stroke="rgba(234,244,238,0.14)"/>
+  <text x="342" y="402" class="sans ink" font-size="15">~230 left to train on</text>
+  <text x="342" y="423" class="sans soft" font-size="14">plus a check set</text>
+
+  <!-- branches -->
+  <path d="M534 346 H554 V196 H572" class="flow" marker-end="url(#arrow)"/>
+  <path d="M554 346 H572" class="flow" marker-end="url(#arrow)"/>
+  <path d="M554 346 V491 H572" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- baseline -->
+  <rect x="576" y="136" width="332" height="120" rx="14" class="card"/>
+  <text x="598" y="164" class="mono soft" font-size="12" letter-spacing="1.1">BASELINE · THE NUMBER TO BEAT</text>
+  <text x="598" y="193" class="sans ink" font-size="19" font-weight="600">DeepSeek Flash, untuned</text>
+  <text x="598" y="214" class="sans soft" font-size="14">the whole handbook in every prompt</text>
+  <rect x="598" y="226" width="170" height="22" rx="11" class="chip"/>
+  <text x="610" y="241.5" class="sans chiptext">≈1,200 tokens a ticket</text>
+  <rect x="776" y="226" width="70" height="22" rx="11" class="chip"/>
+  <text x="788" y="241.5" class="sans chiptext">via API</text>
+
+  <!-- path A -->
+  <rect x="576" y="276" width="332" height="140" rx="14" class="card"/>
+  <text x="598" y="304" class="mono acc" font-size="12" letter-spacing="1.1">PATH A</text>
+  <rect x="656" y="290" width="80" height="20" rx="10" fill="none" stroke="#fbb315" stroke-opacity="0.75"/>
+  <text x="696" y="304.5" class="mono" font-size="11" fill="#fbd36b" text-anchor="middle" letter-spacing="0.8">UNTESTED</text>
+  <text x="598" y="334" class="sans ink" font-size="19" font-weight="600">LoRA on DeepSeek Flash itself</text>
+  <text x="598" y="356" class="sans soft" font-size="14">552B mixture of experts; attention layers only</text>
+  <rect x="598" y="372" width="182" height="22" rx="11" class="chip"/>
+  <text x="610" y="387.5" class="sans chiptext">one 8× B200/B300 server</text>
+  <rect x="788" y="372" width="98" height="22" rx="11" class="chip"/>
+  <text x="800" y="387.5" class="sans chiptext">≈100 tokens</text>
+
+  <!-- path B -->
+  <rect x="576" y="436" width="332" height="120" rx="14" class="card"/>
+  <text x="598" y="464" class="mono acc" font-size="12" letter-spacing="1.1">PATH B</text>
+  <text x="598" y="493" class="sans ink" font-size="19" font-weight="600">Teach a small model</text>
+  <text x="598" y="514" class="sans soft" font-size="14">Flash drafts 200 answers, a person approves</text>
+  <rect x="598" y="526" width="156" height="22" rx="11" class="chip"/>
+  <text x="610" y="541.5" class="sans chiptext">Qwen3-8B, one GPU</text>
+  <rect x="762" y="526" width="98" height="22" rx="11" class="chip"/>
+  <text x="774" y="541.5" class="sans chiptext">≈100 tokens</text>
+
+  <!-- merge -->
+  <path d="M908 196 H930 V346" class="flow"/>
+  <path d="M908 346 H948" class="flow" marker-end="url(#arrow)"/>
+  <path d="M908 496 H930 V346" class="flow"/>
+
+  <!-- compare -->
+  <rect x="952" y="136" width="200" height="420" rx="14" class="card" stroke="rgba(0,195,128,0.45)"/>
+  <text x="974" y="170" class="mono soft" font-size="12.5" letter-spacing="1.2">COMPARE</text>
+  <text x="974" y="196" class="sans soft" font-size="14">same locked test</text>
+
+  <rect x="974" y="226" width="16" height="16" rx="4" fill="#24493c"/>
+  <text x="1000" y="239" class="sans ink" font-size="15">both right</text>
+  <rect x="974" y="262" width="16" height="16" rx="4" fill="#00a88f"/>
+  <text x="1000" y="275" class="sans ink" font-size="15">newly fixed</text>
+  <rect x="974" y="298" width="16" height="16" rx="4" fill="#f0603a"/>
+  <text x="982" y="311" class="sans" font-size="12" font-weight="700" fill="#0a1410" text-anchor="middle">!</text>
+  <text x="1000" y="311" class="sans ink" font-size="15">newly broken</text>
+  <rect x="974" y="334" width="16" height="16" rx="4" fill="#3d4743"/>
+  <text x="1000" y="347" class="sans ink" font-size="15">both wrong</text>
+
+  <line x1="974" y1="382" x2="1130" y2="382" stroke="rgba(234,244,238,0.14)"/>
+  <text x="974" y="414" class="sans ink" font-size="16" font-weight="600">Read every</text>
+  <text x="974" y="435" class="sans ink" font-size="16" font-weight="600">newly broken ticket</text>
+  <text x="974" y="480" class="sans ink" font-size="16" font-weight="600">A person signs</text>
+  <text x="974" y="501" class="sans soft" font-size="13.5">the old setup stays ready</text>
+
+  <text x="48" y="604" class="mono soft" font-size="13">github.com/digitspaceai/deepseek-flash-finetune</text>
+  <text x="1152" y="604" class="sans ink" font-size="16" text-anchor="end"><tspan font-weight="300">Digit</tspan><tspan font-weight="700">Space</tspan></text>
+</svg>

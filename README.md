@@ -4,6 +4,8 @@ A worked example: teach [DeepSeek Flash](https://digitspace.ai/models/deepseek-f
 one company's after-sales rules, and check whether it's really better than
 giving the untuned model the handbook in every prompt.
 
+![The plan: made-up company data, a locked test split by customer, three setups (the untuned baseline, Path A tuning DeepSeek Flash itself, Path B teaching a small model), and a four-pile comparison a person signs](assets/two-paths.svg)
+
 The company is **Acme Pack Machines**, and it's **made up**, as are its
 customers, machines, serial numbers and tickets. Acme sells packing-line
 machines across Singapore, Malaysia, Indonesia, Thailand and Vietnam. Field
@@ -25,7 +27,10 @@ its 24-month warranty, and when to stop and call the safety desk.
 The untuned model can do this if the handbook is in the prompt: about
 **1,200 tokens** before every question. A tuned model gets a **100-token**
 prompt and has the rules in its weights. At 100,000 tickets a month that's
-110 million fewer input tokens. Tuning should also make the format and the
+110 million fewer input tokens.
+
+![Tokens sent before every ticket: about 1,200 with the handbook, about 100 tuned](assets/prompt-size.svg)
+ Tuning should also make the format and the
 judgement more consistent.
 
 "Should" isn't enough. This repo measures it: the untuned model with the

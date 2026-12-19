@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="t d">
+  <title id="t">Tokens sent before every ticket</title>
+  <desc id="d">Bar chart. With the handbook in the prompt, about 1,200 tokens go with every ticket. With a tuned model and the short prompt, about 100. At 100,000 tickets a month, that is about 110 million fewer input tokens.</desc>
+  <defs>
+    <style>
+      .sans { font-family: "Segoe UI", Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+      .ink { fill: #eaf4ee; }
+      .soft { fill: #b4c8bd; }
+      .acc { fill: #2fd699; }
+    </style>
+  </defs>
+  <rect width="1200" height="380" rx="20" fill="#0a1410"/>
+
+  <text x="48" y="64" class="sans ink" font-size="26" font-weight="600">Tokens sent before every ticket</text>
+  <text x="48" y="92" class="sans soft" font-size="15">Untuned, the handbook rides along in each prompt. Tuned, the rules are in the weights.</text>
+
+  <!-- gridlines at 0, 400, 800, 1,200 tokens; scale 0.6 px per token from x = 320 -->
+  <g stroke="#1d2d26" stroke-width="1">
+    <line x1="560" y1="124" x2="560" y2="252"/>
+    <line x1="800" y1="124" x2="800" y2="252"/>
+    <line x1="1040" y1="124" x2="1040" y2="252"/>
+  </g>
+  <g class="mono soft" font-size="11.5" text-anchor="middle">
+    <text x="320" y="272">0</text>
+    <text x="560" y="272">400</text>
+    <text x="800" y="272">800</text>
+    <text x="1040" y="272">1,200</text>
+  </g>
+
+  <!-- bars: square at the baseline, 4px rounded at the data end -->
+  <text x="300" y="167" class="sans ink" font-size="16" text-anchor="end">With the handbook</text>
+  <path d="M320 142 H1037.8 a4 4 0 0 1 4 4 V176 a4 4 0 0 1 -4 4 H320 Z" fill="#5b6b63"/>
+  <text x="1052" y="167" class="sans ink" font-size="16" font-weight="600">≈1,200</text>
+
+  <text x="300" y="221" class="sans ink" font-size="16" text-anchor="end">Tuned, short prompt</text>
+  <path d="M320 196 H374.8 a4 4 0 0 1 4 4 V230 a4 4 0 0 1 -4 4 H320 Z" fill="#00a88f"/>
+  <text x="392" y="221" class="sans ink" font-size="16" font-weight="600">≈100</text>
+
+  <line x1="320" y1="124" x2="320" y2="252" stroke="#475a51" stroke-width="1.5"/>
+
+  <text x="48" y="326" class="sans"><tspan class="acc" font-size="30" font-weight="600">≈110 million</tspan><tspan class="ink" font-size="17" dx="12">fewer input tokens a month, at 100,000 tickets</tspan></text>
+  <text x="48" y="356" class="sans soft" font-size="12.5">Sizes of prompts/with-handbook.txt and prompts/short.txt in this repo, at about 4 characters a token.</text>
+</svg>
