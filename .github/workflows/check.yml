@@ -1,0 +1,38 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "finetune-kit @ git+https://github.com/digitspaceai/finetune-kit" ruff
+      - run: ruff check .
+      - name: The data matches the generator and the handbook
+        run: |
+          python tools/make_company_data.py
+          git diff --exit-code
+      - name: Every expert answer follows the format
+        run: |
+          python - <<'PY'
+          import json
+          from tools.answer_format import problems
+          bad = [r["id"] for r in map(json.loads, open("data/tickets.jsonl"))
+                 if problems(json.loads(r["completion"][0]["content"]))]
+          assert not bad, bad
+          PY
+      - name: Steps 2 and the Path B checks run
+        run: |
+          ftk check data/tickets.jsonl --label meta.language
+          ftk clean data/tickets.jsonl -o work/clean.jsonl
+          ftk split work/clean.jsonl --test 120 --group meta.customer -o work/splits
+          python -m py_compile path-a/*.py path-b/*.py

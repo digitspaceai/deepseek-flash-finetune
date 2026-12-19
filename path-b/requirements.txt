@@ -1,0 +1,1 @@
+finetune-kit[train] @ git+https://github.com/digitspaceai/finetune-kit
